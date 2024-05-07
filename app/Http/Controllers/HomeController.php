@@ -10,6 +10,8 @@ use App\Models\Cart;
 use App\Models\Foodchef;
 use App\Models\Order;
 
+use function Laravel\Prompts\select;
+
 class HomeController extends Controller
 {
     public function index()
@@ -66,18 +68,18 @@ class HomeController extends Controller
         if (Auth::id() == $id) // getting the id of the user that his login than compain with the id  if = show hem if not return heme back
         {
 
-            $info = cart::select('*')->where('user_id', '=', $id)->get(); //we send the specifique card data
+            //$info = cart::select('*')->where('user_id', '=', $id)->get(); //we send the specifique card data
 
-            $data = cart::where('user_id', $id)->join('food', 'carts.food_id', '=', 'food.id')->get(); // we getinig the specifiacle user and we geting th food id from the table carts and join it with the food table
-
-            return view('showcart', compact('count', 'data', 'info'));
+            $data = cart::where('user_id', $id)->join('food', 'carts.food_id', '=', 'food.id')
+            ->selectRaw('carts.quantity , food.title , food.price , carts.id')->get(); // we getinig the specifiacle user and we geting th food id from the table carts and join it with the food table
+            return view('showcart', compact('count', 'data'));
         }
          else
         {
             return redirect()->back();
         }
     }
-
+//remove orders from the cart
     public function remove($id)
     {
         $data = cart::find($id);

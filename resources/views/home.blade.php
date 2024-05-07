@@ -79,22 +79,18 @@ https://templatemo.com/tm-558-klassy-cafe
                         -->
                                 <li class="scroll-to-section"><a href="#menu">Menu</a></li>
                                 <li class="scroll-to-section"><a href="#chefs">Chefs</a></li>
+                                <li class="scroll-to-section"><a href="#contact">Contact Us</a></li>
                                 <li class="scroll-to-section">
                                     @auth
-                                        <a href="{{route('showcart',Auth::user()->id)}}"> <!-- get the id of the login user (user) -->
+                                        <a href="{{ route('showcart', Auth::user()->id) }}">
+                                            <!-- get the id of the login user (user) -->
                                             Cart[{{ $count ?? 0 }}]
                                         </a>
                                     @endauth
-
-                                    @guest
-                                        Cart[0]
-                                    @endguest
-
                                 </li>
-                                <li class="scroll-to-section"><a href="#contact">Contact Us</a></li>
 
 
-                                <li class="scroll-to-section" >
+                                <li class="scroll-to-section">
                                     @if (Route::has('login'))
                                         <div class="sm:fixed sm:top-0 sm:right-0 p-6 text-right z-10">
                                             @auth

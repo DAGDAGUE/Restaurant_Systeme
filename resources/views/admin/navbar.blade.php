@@ -1,6 +1,6 @@
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
     <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-start fixed-top">
-        <h1 style="width: 10px ; color:azure; margin-left: 2rem;" >ADMIIIIN</h1>
+        <h1 style="width: 10px ; color:azure; margin-left: 2rem;">ADMIIIIN</h1>
     </div>
     <ul class="nav" style="margin-right: 5rem;">
         <li class="nav-item nav-category">
@@ -35,9 +35,10 @@
                 <span class="menu-icon">
                     <i class="mdi mdi-calendar-check"></i>
                 </span>
-                <span class="menu-title">Reservations</span>
+                <span class="menu-title">reserved</span>
             </a>
         </li>
+
         <li class="nav-item menu-items">
             <a class="nav-link" href="{{ route('orders') }}">
                 <span class="menu-icon">

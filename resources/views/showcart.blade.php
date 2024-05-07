@@ -127,64 +127,81 @@ https://templatemo.com/tm-558-klassy-cafe
 
 
     <div id="top">
-        <table style="background-color: rgb(255, 255, 255); margin: 0 auto;">
-            <tr>
-                <th style="padding: 10px; border: 2px solid black;">Food Name</th>
-                <th style="padding: 10px; border: 2px solid black;">Food Price</th>
-                <th style="padding: 10px; border: 2px solid black;">Quantity</th>
-                <th style="padding: 10px; border: 2px solid black;">Action</th>
-            </tr>
-
-            <form action="{{ route('orderconfirm') }}" method="post">
-                @csrf
-
-                @foreach ($data as $item)
-                    <tr align="center">
-                        <td>
-                            <input type="text" name="foodname[]" value="{{ $item->title }}" hidden="">
-                            {{ $item->title }}
-                        </td>
-                        <td>
-                            <input type="text" name="price[]" value="{{ $item->price }}" hidden="">
-                            {{ $item->price }}
-                        </td>
-                        <td>
-                            <input type="text" name="quantity[]" value="{{ $item->quantity }}" hidden="">
-                            {{ $item->quantity }}
-                        </td>
-                        <td>
-                            <a href="{{ route('remove', $item->id) }}" class="btn btn-danger">Remove</a>
-                        </td>
-
-
-                </tr>
-                @endforeach
-
-
-        </table>
-
-        <div align="center" style="padding: 10px;">
-            <button class="btn btn-primary" type="button" id="order">Order Now</button>
-        </div>
-
-        <div id="appear" align="center" style="padding: 10px; display: none;">
-            <div style="padding: 10px;">
-                <label for="name">Name</label>
-                <input type="text" id="name" name="name" placeholder="Name" required=''>
-            </div>
-            <div style="padding: 10px;">
-                <label for="phone">Phone</label>
-                <input type="number" id="phone" name="phone" placeholder="Phone" required=''>
-            </div>
-            <div style="padding: 10px;">
-                <label for="address">Address</label>
-                <input type="text" id="address" name="address" placeholder="Your Address" required=''>
-            </div>
-            <div style="padding: 10px;">
-                <button type="submit" class="btn btn-success">Order Confirm</button>
-                <button id="close" type="button" class="btn btn-danger">Close</button>
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-8">
+                    <table class="table table-striped">
+                        <thead class="thead-dark">
+                            <tr>
+                                <th>Food Name</th>
+                                <th>Food Price</th>
+                                <th>Quantity</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <form action="{{ route('orderconfirm') }}" method="post">
+                                @csrf
+                                @foreach ($data as $item)
+                                    <tr>
+                                        <td>
+                                            <input type="text" name="foodname[]" value="{{ $item->title }}" hidden>
+                                            {{ $item->title }}
+                                        </td>
+                                        <td>
+                                            <input type="text" name="price[]" value="{{ $item->price }}" hidden>
+                                            {{ $item->price }}
+                                        </td>
+                                        <td>
+                                            <input type="text" name="quantity[]" value="{{ $item->quantity }}"
+                                                hidden>
+                                            {{ $item->quantity }}
+                                        </td>
+                                        <td>
+                                            <a href="{{ route('remove', $item->id) }}"
+                                                class="btn btn-danger">Remove</a>
+                                        </td>
+                                    </tr>
+                                @endforeach
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
+
+
+
+        <div class="container mt-5">
+            <div class="row justify-content-center">
+                <div class="col-md-6">
+                    <div class="text-center">
+                        <button class="btn btn-primary" type="button" id="order">Order Now</button>
+                    </div>
+                    <div id="appear" style="display: none;">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input style="width: 40rem" type="text" class="form-control" id="name"
+                                name="name" placeholder="Name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input style="width: 40rem" type="number" class="form-control" id="phone"
+                                name="phone" placeholder="Phone" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="address">Address</label>
+                            <input style="width: 40rem" type="text" class="form-control" id="address"
+                                name="address" placeholder="Your Address" required>
+                        </div>
+                        <div class="text-center mb-6">
+                            <button type="submit" class="btn btn-success">Order Confirm</button>
+                            <button id="close" type="button" class="btn btn-danger">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         </form>
     </div>
 
@@ -205,13 +222,11 @@ https://templatemo.com/tm-558-klassy-cafe
     <script>
         $(document).ready(function() {
             $("#order").click(function() {
-                $("#appear").show();
+                $("#appear").slideDown();
             });
-        });
 
-        $(document).ready(function() {
             $("#close").click(function() {
-                $("#appear").hide();
+                $("#appear").slideUp();
             });
         });
     </script>

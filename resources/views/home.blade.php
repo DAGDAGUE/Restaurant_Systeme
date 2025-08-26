@@ -55,7 +55,7 @@ https://templatemo.com/tm-558-klassy-cafe
                         <div>
                             <!-- ***** Logo Start ***** -->
                             <div class="logoDiv">
-                                <a href="index.html" class="logo">
+                                <a href="{{ route('redirect') }}" class="logo">
                                     <img src="assets/images/logo_1.png" align="klassy cafe html template">
                                 </a>
                             </div>

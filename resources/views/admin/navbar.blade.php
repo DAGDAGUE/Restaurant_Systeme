@@ -1,7 +1,10 @@
 <nav class="sidebar sidebar-offcanvas" id="sidebar">
-    <div class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-start fixed-top">
-        <h1 style="width: 10px ; color:azure; margin-left: 2rem;">ADMIIIIN</h1>
-    </div>
+<div id="logo" class="logo-container" style="width: 70px; height: auto; margin-bottom: 23rem; position: fixed; top: 4px; left: 3rem; z-index: 1000;">
+    <a href="{{ route('redirect') }}" class="d-block">
+        <img src="{{ asset('assets/images/logo_1.png') }}" class="img-fluid" alt="klassy cafe html template">
+    </a>
+</div>
+
     <ul class="nav" style="margin-right: 5rem;">
         <li class="nav-item nav-category">
             <span class="nav-link">Navigation</span>
@@ -51,3 +54,24 @@
 
     </ul>
 </nav>
+
+
+
+
+
+
+
+
+
+
+
+ <script>
+        document.addEventListener('scroll', function() {
+            const logo = document.getElementById('logo');
+            if (window.scrollY > 0) {
+                logo.style.display = 'none';
+            } else {
+                logo.style.display = 'block';
+            }
+        });
+    </script>

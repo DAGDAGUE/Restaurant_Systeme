@@ -7,8 +7,9 @@
                         <h6>Contact Us</h6>
                         <h2>Here You Can Make A Reservation Or Just walkin to our cafe</h2>
                     </div>
-                    <p>Donec pretium est orci, non vulputate arcu hendrerit a. Fusce a eleifend riqsie, namei
-                        sollicitudin urna diam, sed commodo purus porta ut.</p>
+                    <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Nobis, hic a architecto quos temporibus
+                        rerum et facere, minus maiores eveniet libero. Omnis, possimus tempore voluptatibus quas eum
+                        ipsa cupiditate aperiam.</p>
                     <div class="row">
                         <div class="col-lg-6">
                             <div class="phone">
@@ -30,7 +31,7 @@
             </div>
             <div class="col-lg-6">
                 <div class="contact-form">
-                    <form id="contact" action="{{route('reservation')}}" method="post">
+                    <form id="contact" action="{{ route('reservation') }}" method="post">
                         @csrf
                         <div class="row">
                             <div class="col-lg-12">
